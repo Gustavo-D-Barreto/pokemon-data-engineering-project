@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:latest
+    container_name: db_pokemon
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: poke_senha
+      POSTGRES_DB: projetopokemon
+    ports:
+      - "5432:5432"
+    volumes:
+      - dados_pokemon:/var/lib/postgresql/data
+
+volumes:
+  dados_pokemon:
